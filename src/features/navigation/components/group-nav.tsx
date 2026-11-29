@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
+import { CompletionMark, ModuleProgressCount } from "@/features/progress";
+
 import { useSidebarMobile } from "../providers/sidebar-mobile-provider";
 
 import type { SidebarGroup } from "../navigation.types";
@@ -16,7 +18,20 @@ export function isPathInGroup(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function GroupNav({ group, depth = 0 }: { group: SidebarGroup; depth?: number }) {
+function collectPageHrefs(group: SidebarGroup): string[] {
+  return [...group.pages.map((page) => page.href), ...group.groups.flatMap(collectPageHrefs)];
+}
+
+export function GroupNav({
+  group,
+  depth = 0,
+  number,
+}: {
+  group: SidebarGroup;
+  depth?: number;
+  /** 1-based position of a subject module, shown before its title. */
+  number?: number;
+}) {
   const pathname = usePathname();
   const { close } = useSidebarMobile();
   const isActiveBranch = isPathInGroup(pathname, group.href);
@@ -55,8 +70,21 @@ export function GroupNav({ group, depth = 0 }: { group: SidebarGroup; depth?: nu
                   : "text-muted-2 group-hover/nav:text-foreground font-medium"
           }`}
         >
+          {number !== undefined && (
+            <span
+              aria-hidden="true"
+              className={`mr-2.5 font-mono text-[0.6875rem] font-medium tabular-nums ${
+                groupActive || isActiveBranch ? "text-accent" : "text-muted"
+              }`}
+            >
+              {String(number).padStart(2, "0")}
+            </span>
+          )}
           {group.title}
         </Link>
+        {depth === 0 && group.kind === "module" && (
+          <ModuleProgressCount pageHrefs={collectPageHrefs(group)} />
+        )}
         {hasChildren && (
           <button
             type="button"
@@ -104,13 +132,14 @@ export function GroupNav({ group, depth = 0 }: { group: SidebarGroup; depth?: nu
                           href={page.href}
                           onClick={close}
                           aria-current={active ? "page" : undefined}
-                          className={`rounded-control block px-3.5 py-2 text-sm leading-snug transition-colors ${
+                          className={`rounded-control flex items-start gap-2 px-3.5 py-2 text-sm leading-snug transition-colors ${
                             active
                               ? ACTIVE_ITEM
                               : "text-muted-2 hover:bg-surface-2 hover:text-foreground"
                           }`}
                         >
-                          {page.title}
+                          <span className="min-w-0 flex-1">{page.title}</span>
+                          <CompletionMark href={page.href} className="mt-0.5" />
                         </Link>
                       </li>
                     );

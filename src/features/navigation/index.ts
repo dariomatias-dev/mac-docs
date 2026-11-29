@@ -6,6 +6,7 @@ export { SiteChrome } from "./components/site-chrome";
 export { MobileMenuButton } from "./components/mobile-menu-button";
 export { Breadcrumbs } from "./components/breadcrumbs";
 export { PrevNextNav } from "./components/prev-next-nav";
+export { KeyboardPageNav } from "./components/keyboard-page-nav";
 export { EditPageLink } from "./components/edit-page-link";
 export { SidebarGroupsProvider } from "./providers/sidebar-groups-provider";
 export { SidebarCollapseProvider } from "./providers/sidebar-collapse-provider";

@@ -10,7 +10,7 @@ export function HeaderNav() {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Principal" className="ml-6 hidden items-center gap-6 lg:flex">
+    <nav aria-label="Principal" className="ml-8 hidden items-center gap-1 lg:flex">
       {HEADER_LINKS.map(({ href, label }) => {
         const active = pathname === href || pathname.startsWith(`${href}/`);
         return (
@@ -18,10 +18,10 @@ export function HeaderNav() {
             key={href}
             href={href}
             aria-current={active ? "page" : undefined}
-            className={`relative py-1 text-sm font-medium transition-colors after:absolute after:inset-x-0 after:bottom-[-1.3rem] after:h-0.5 after:rounded-full after:transition-colors ${
+            className={`rounded-control px-3 py-1.5 text-sm font-medium transition-colors ${
               active
-                ? "text-foreground after:bg-accent"
-                : "text-muted hover:text-foreground after:bg-transparent"
+                ? "bg-accent-soft text-accent-dark dark:text-accent"
+                : "text-muted-2 hover:bg-surface-2 hover:text-foreground"
             }`}
           >
             {label}

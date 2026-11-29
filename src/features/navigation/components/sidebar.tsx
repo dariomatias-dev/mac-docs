@@ -211,8 +211,8 @@ export function Sidebar({ tree, search }: { tree: SidebarCourse[]; search?: Reac
 
                     {modules.length > 0 && (
                       <NavSection label="Conteúdo">
-                        {modules.map((group) => (
-                          <GroupNav key={group.href} group={group} />
+                        {modules.map((group, i) => (
+                          <GroupNav key={group.href} group={group} number={i + 1} />
                         ))}
                       </NavSection>
                     )}
