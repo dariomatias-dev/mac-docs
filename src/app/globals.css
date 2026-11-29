@@ -22,6 +22,10 @@
   --accent-foreground: #ffffff;
   --highlight: rgba(10, 113, 148, 0.16);
   --shadow-color: 200 50% 22%;
+  --success: #15803d;
+  --success-dark: #116632;
+  --success-soft: rgba(21, 128, 61, 0.09);
+  --success-foreground: #ffffff;
 }
 
 .dark {
@@ -40,6 +44,10 @@
   --accent-foreground: #04161c;
   --highlight: rgba(92, 204, 228, 0.25);
   --shadow-color: 210 40% 2%;
+  --success: #34c46e;
+  --success-dark: #22a75a;
+  --success-soft: rgba(52, 196, 110, 0.12);
+  --success-foreground: #03170b;
 }
 
 @theme inline {
@@ -57,18 +65,24 @@
   --color-accent-soft: var(--accent-soft);
   --color-accent-foreground: var(--accent-foreground);
   --color-highlight: var(--highlight);
+  --color-success: var(--success);
+  --color-success-dark: var(--success-dark);
+  --color-success-soft: var(--success-soft);
+  --color-success-foreground: var(--success-foreground);
   --font-sans: var(--font-geist);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-newsreader), ui-serif, Georgia, serif;
   --shadow-soft:
     0 1px 2px hsl(var(--shadow-color) / 0.06), 0 2px 8px hsl(var(--shadow-color) / 0.04);
   /* Corner radius scale. card: cards, panels, callouts, dialogs, menus,
      code blocks. control: buttons, inputs, nav items, options, and boxes
      nested inside a card. chip: inline code, keys, tags, small tiles and
      skeleton bars. rounded-full is only for true circles. */
-  --radius-card: 0.75rem;
-  --radius-control: 0.5rem;
+  --radius-card: 1rem;
+  --radius-control: 0.625rem;
   --radius-chip: 0.375rem;
   --animate-rise: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-marquee: marquee 60s linear infinite;
   --shadow-lift:
     0 2px 4px hsl(var(--shadow-color) / 0.06), 0 20px 48px -8px hsl(var(--shadow-color) / 0.18);
 }
@@ -93,6 +107,16 @@
   h3 {
     text-wrap: balance;
   }
+
+  /* Page and section titles share the editorial serif; smaller headings
+     and the interface stay in the sans. Optical sizing tightens the serif
+     at display sizes on its own, so titles need little extra tracking. */
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-weight: 500;
+  }
 }
 
 /* Entrance for hero elements. Transform only: text never passes through a
@@ -104,6 +128,15 @@
   }
   to {
     transform: none;
+  }
+}
+
+/* Endless horizontal scroll for the home formula ribbon: the content is
+   rendered twice, so shifting by half lands on an identical frame. Under
+   reduced motion the global rule below stops it on that same frame. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
   }
 }
 
@@ -224,17 +257,27 @@ html {
   line-height: 1.75;
 }
 
+/* On wide screens the column grows; a slightly larger body keeps lines at
+   a comfortable length. */
+@media (min-width: 96rem) {
+  .doc-prose {
+    font-size: 1.125rem;
+  }
+}
+
 .doc-prose :where(p, li) {
   text-wrap: pretty;
 }
 
 .doc-prose :where(h2):not(:where([class~="not-prose"] *)) {
-  font-size: 1.5rem;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.025em;
-  margin-top: 3rem;
+  font-size: 1.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  margin-top: 3.5rem;
   margin-bottom: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
 }
 
 .doc-prose :where(h3):not(:where([class~="not-prose"] *)) {
@@ -259,6 +302,8 @@ html {
 
 .doc-prose > :first-child {
   margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 
 /* KaTeX renders its own markup outside React's control, so these can
@@ -290,4 +335,19 @@ html {
 .katex-left .katex-display,
 .katex-left .katex-display > .katex {
   text-align: left;
+}
+
+/* Faint function curves behind hero areas (see FunctionCurves). The mask
+   fades them out according to data-fade so they never reach the edges. */
+.function-curves {
+  --curves-fade: radial-gradient(ellipse 75% 75% at 50% 0%, black 20%, transparent 75%);
+  mask-image: var(--curves-fade);
+}
+
+.function-curves[data-fade="center"] {
+  --curves-fade: radial-gradient(ellipse 65% 65% at 50% 50%, black 15%, transparent 75%);
+}
+
+.function-curves[data-fade="right"] {
+  --curves-fade: radial-gradient(ellipse 65% 100% at 100% 30%, black 15%, transparent 75%);
 }

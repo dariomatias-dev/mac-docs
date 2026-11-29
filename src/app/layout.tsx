@@ -1,6 +1,6 @@
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Newsreader } from "next/font/google";
 
 import { Footer, Header, SiteChrome } from "@/features/navigation";
 import { SidebarCollapseProvider, SidebarGroupsProvider } from "@/features/navigation";
@@ -17,6 +17,15 @@ import "./globals.css";
 const geist = Geist({
   variable: "--font-geist",
   subsets: ["latin"],
+});
+
+// Editorial serif for page and section titles; it sits well next to KaTeX's
+// own serif math.
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
 });
 
 const geistMono = Geist_Mono({
@@ -60,7 +69,7 @@ export default function RootLayout({
       // Smooth scrolling is for in-page anchors (TOC, "voltar ao topo"); this
       // attribute makes Next.js jump instantly on route changes instead.
       data-scroll-behavior="smooth"
-      className={`${geist.variable} ${geistMono.variable} h-full scroll-smooth antialiased`}
+      className={`${geist.variable} ${geistMono.variable} ${newsreader.variable} h-full scroll-smooth antialiased`}
     >
       <body className="bg-background text-foreground flex min-h-full flex-col font-sans">
         <script
