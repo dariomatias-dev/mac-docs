@@ -96,3 +96,29 @@ export function getInteractiveTools(docs: Doc[] = getAllDocs()) {
     return doc ? [{ ...tool, href: doc.url, pageTitle: doc.frontmatter.title }] : [];
   });
 }
+
+function pageHrefs(group: SidebarGroup): string[] {
+  return [...group.pages.map((page) => page.href), ...group.groups.flatMap(pageHrefs)];
+}
+
+export type HomeModule = {
+  title: string;
+  description?: string;
+  href: string;
+  folder: string;
+  pageHrefs: string[];
+};
+
+/** The course's subject modules in order, with every topic href for progress widgets. */
+export function getHomeModules(tree: SidebarCourse[] = getSidebarTree()): HomeModule[] {
+  return tree
+    .flatMap((course) => course.groups)
+    .filter((group) => group.kind === "module")
+    .map((group) => ({
+      title: group.title,
+      description: group.description,
+      href: group.href,
+      folder: folderOf(group),
+      pageHrefs: pageHrefs(group),
+    }));
+}
