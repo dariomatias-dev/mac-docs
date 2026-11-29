@@ -55,6 +55,8 @@ export function TableOfContents({
     setActiveId((id) => (id === current ? id : current));
   }, [items]);
 
+  const activeIndex = items.findIndex((item) => item.id === activeId);
+
   useEffect(() => {
     if (pinnedId.current) return;
 
@@ -85,8 +87,11 @@ export function TableOfContents({
       </p>
 
       <ul className="border-border border-l">
-        {items.map((item) => {
+        {items.map((item, index) => {
           const active = activeId === item.id;
+          // Sections above the current one count as read: their stretch of
+          // the rail fills in, so the outline doubles as a progress line.
+          const read = activeIndex > index;
           return (
             <li key={item.id}>
               <a
@@ -101,7 +106,9 @@ export function TableOfContents({
                 } ${
                   active
                     ? "border-accent text-accent font-medium"
-                    : "text-muted hover:border-border-strong hover:text-foreground border-transparent"
+                    : read
+                      ? "border-accent/35 text-muted-2 hover:text-foreground"
+                      : "text-muted hover:border-border-strong hover:text-foreground border-transparent"
                 }`}
               >
                 {item.text}
