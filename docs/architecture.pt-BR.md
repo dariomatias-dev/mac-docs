@@ -22,6 +22,7 @@ src/
 │   ├── content/          # ler, parsear e renderizar MDX, tempo de leitura, cópia
 │   ├── contributors/     # página /contribuidores: monitoria, material e código (API do GitHub)
 │   ├── navigation/       # sidebar, breadcrumb, prev/next, header, providers
+│   ├── progress/         # tópicos estudados, progresso por módulo, "continue de onde parou" (localStorage)
 │   ├── schedule/         # horário de aulas, próxima aula na home, linha do tempo do plano
 │   ├── search/           # índice e diálogo de busca
 │   ├── study/            # componentes interativos do MDX e registry
@@ -62,6 +63,8 @@ Cada uma destas também é uma entrada `except` explícita no
   topo cuja função é justamente combinar as duas.
 - O `Header`, a sidebar das docs e a barra mobile das docs (em `navigation`)
   usam o `ThemeToggle` de `theme`.
+- A sidebar da documentação (em `navigation`) mostra o progresso de estudo
+  de cada módulo com `ModuleProgressCount` e `CompletionMark` de `progress`.
 - O registro MDX de `study` registra o `ClassSchedule` de `schedule`, para que
   a tabela do plano de disciplina vire a linha do tempo das aulas.
 - `navigation` (sidebar mobile) e `annotations` (painel de anotações) coordenam

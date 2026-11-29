@@ -22,6 +22,7 @@ const FEATURES = [
   "content",
   "contributors",
   "navigation",
+  "progress",
   "schedule",
   "search",
   "study",

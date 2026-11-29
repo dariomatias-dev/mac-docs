@@ -22,6 +22,7 @@ src/
 │   ├── content/          # read, parse and render MDX, reading time, copy
 │   ├── contributors/     # /contribuidores page: monitoring, material and code (GitHub API)
 │   ├── navigation/       # sidebar, breadcrumb, prev/next, header, providers
+│   ├── progress/         # studied topics, module progress, "continue where you left off" (localStorage)
 │   ├── schedule/         # class schedule, next class on the home page, course plan timeline
 │   ├── search/           # index and command menu dialog
 │   ├── study/            # interactive MDX components and registry
@@ -62,6 +63,8 @@ just a note here.
   top level feature whose job is precisely to combine the two.
 - The `Header`, the docs sidebar and the docs mobile bar (in `navigation`) use
   the `ThemeToggle` from `theme`.
+- The docs sidebar (in `navigation`) shows each module's study progress
+  through `ModuleProgressCount` and `CompletionMark` from `progress`.
 - The MDX registry in `study` registers `ClassSchedule` from `schedule`, so the
   course plan's table can render as the class timeline.
 - `navigation` (mobile sidebar) and `annotations` (annotations panel) coordinate
