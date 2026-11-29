@@ -25,7 +25,7 @@ export function ContributorSection({
           <Icon className="h-5 w-5" aria-hidden="true" />
         </span>
         <div>
-          <h2 className="text-foreground text-2xl font-semibold tracking-[-0.03em] sm:text-[1.75rem]">
+          <h2 className="text-foreground text-2xl font-medium tracking-[-0.02em] sm:text-[1.75rem]">
             {title}
           </h2>
           <p className="text-muted mt-1 max-w-[60ch] leading-relaxed">{description}</p>

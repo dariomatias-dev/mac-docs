@@ -4,6 +4,7 @@ import { RefreshCw } from "lucide-react";
 import { useEffect } from "react";
 
 import { CtaButton } from "@/shared/components/cta-link";
+import { FunctionCurves } from "@/shared/components/function-curves";
 
 export default function Error({
   error,
@@ -17,11 +18,12 @@ export default function Error({
   }, [error]);
 
   return (
-    <main className="flex flex-1 flex-col items-center justify-center px-6 py-24 text-center">
+    <main className="relative isolate flex flex-1 flex-col items-center justify-center overflow-hidden px-6 py-24 text-center">
+      <FunctionCurves fade="center" />
       <p className="from-accent to-accent-bright bg-linear-to-br bg-clip-text text-7xl font-semibold tracking-tighter text-transparent">
         Ops
       </p>
-      <h1 className="text-foreground mt-4 text-3xl font-semibold tracking-tight">
+      <h1 className="text-foreground mt-4 text-3xl font-medium tracking-[-0.02em]">
         Algo deu errado
       </h1>
       <p className="text-muted mt-2 max-w-md">

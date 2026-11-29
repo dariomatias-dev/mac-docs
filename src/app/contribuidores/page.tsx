@@ -14,6 +14,7 @@ import {
   githubHandle,
 } from "@/features/contributors";
 import { CtaLink } from "@/shared/components/cta-link";
+import { FunctionCurves } from "@/shared/components/function-curves";
 import { REPO_URL } from "@/shared/lib/repo";
 
 import type { Metadata } from "next";
@@ -63,13 +64,14 @@ export default function ContribuidoresPage() {
   return (
     <main className="flex-1">
       <section className="border-border relative isolate overflow-hidden border-b">
+        <FunctionCurves fade="right" />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(55%_70%_at_90%_10%,var(--accent-soft),transparent_70%)]"
         />
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 pt-14 pb-14 sm:pt-20 sm:pb-16 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <h1 className="text-foreground text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">
+            <h1 className="text-foreground text-4xl font-medium tracking-[-0.02em] sm:text-5xl">
               Contribuidores
             </h1>
             <p className="text-muted mt-4 max-w-[58ch] text-lg leading-relaxed">
@@ -158,7 +160,7 @@ export default function ContribuidoresPage() {
 
       <section id="como-contribuir" className="border-border bg-surface scroll-mt-20 border-t">
         <div className="mx-auto max-w-7xl px-6 py-16 sm:py-20">
-          <h2 className="text-foreground text-[2rem] leading-tight font-semibold tracking-[-0.04em] sm:text-[2.5rem]">
+          <h2 className="text-foreground text-[2rem] leading-tight font-medium tracking-[-0.02em] sm:text-[2.5rem]">
             Como contribuir
           </h2>
           <p className="text-muted mt-3 max-w-[60ch] text-lg leading-relaxed">

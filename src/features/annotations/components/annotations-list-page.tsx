@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { fetchSearchIndex } from "@/features/search/lib/search-shared";
+import { FunctionCurves } from "@/shared/components/function-curves";
 
 import { ConfirmButton } from "./confirm-button";
 import { NoteForm } from "./note-form";
@@ -232,8 +233,9 @@ export function AnnotationsListPage() {
 
   return (
     <main className="flex-1">
-      <section className="mx-auto max-w-4xl px-6 pt-16 pb-4">
-        <h1 className="text-foreground mb-1 text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">
+      <section className="relative isolate mx-auto max-w-4xl px-6 pt-16 pb-4">
+        <FunctionCurves fade="right" />
+        <h1 className="text-foreground mb-1 text-4xl font-medium tracking-[-0.02em] sm:text-5xl">
           Anotações
         </h1>
         <p className="text-muted mt-3 max-w-2xl text-base leading-relaxed sm:text-lg">
