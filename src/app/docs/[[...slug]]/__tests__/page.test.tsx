@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 import { getAllSlugs, getDocBySlug } from "@/features/content";
+import { Breadcrumbs } from "@/features/navigation";
 
 import DocPage, { generateMetadata, generateStaticParams } from "../page";
 
@@ -46,7 +47,7 @@ describe("DocPage", () => {
     expect(edit?.props.filePath).toBe(doc.filePath);
 
     // Breadcrumb trail reaches the course, prev/next nav wires a following page.
-    const breadcrumb = nodes.find((n) => Array.isArray(n.props.items));
+    const breadcrumb = nodes.find((n) => n.type === Breadcrumbs);
     const items = breadcrumb?.props.items as { title: string }[];
     expect(items[0].title).toBe("Matemática Discreta");
 

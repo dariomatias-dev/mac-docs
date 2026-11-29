@@ -10,8 +10,13 @@ import {
   getFlatPageList,
   getLessonContext,
   getModuleByHref,
+  type SidebarGroup,
 } from "@/features/navigation";
 import { extractToc } from "@/features/toc";
+
+function collectPageHrefs(group: SidebarGroup): string[] {
+  return [...group.pages.map((page) => page.href), ...group.groups.flatMap(collectPageHrefs)];
+}
 
 export const MODULE_TOPICS_ID = "topicos-do-modulo";
 
@@ -55,12 +60,18 @@ export function buildDocView(doc: Doc) {
     title: flat.find((page) => page.href === href)?.title ?? href,
   }));
 
+  const lesson = getLessonContext(doc.url);
+  // Every topic of the page's subject module, for the module progress meter.
+  const lessonModule = lesson?.module.number != null ? getModuleByHref(lesson.module.href) : null;
+  const modulePageHrefs = lessonModule ? collectPageHrefs(lessonModule) : [];
+
   return {
     breadcrumb,
     toc,
     prev: withModule(prevPage),
     next: withModule(nextPage),
-    lesson: getLessonContext(doc.url),
+    lesson,
+    modulePageHrefs,
     moduleTopics,
     minutes: getReadingMinutes(doc.content),
     pageText: getPageMarkdown(doc),
