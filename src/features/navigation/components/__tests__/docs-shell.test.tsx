@@ -7,14 +7,16 @@ import { SidebarCollapseProvider } from "../../providers/sidebar-collapse-provid
 import { SidebarGroupsProvider } from "../../providers/sidebar-groups-provider";
 import { DocsShell } from "../docs-shell";
 
+import type { ReactNode } from "react";
+
 vi.mock("next/navigation", () => ({ usePathname: () => "/docs/a" }));
 
-function renderShell() {
+function renderShell(searchMobile?: ReactNode) {
   return render(
     <ActiveMobileSheetProvider>
       <SidebarCollapseProvider>
         <SidebarGroupsProvider>
-          <DocsShell tree={[]}>
+          <DocsShell tree={[]} searchMobile={searchMobile}>
             <p>Conteúdo da página</p>
           </DocsShell>
         </SidebarGroupsProvider>
@@ -37,5 +39,10 @@ describe("DocsShell", () => {
     localStorage.setItem("sidebar-collapsed", "true");
     renderShell();
     expect(screen.getByText("Conteúdo da página").parentElement).toHaveClass("md:ml-14");
+  });
+
+  it("shows the compact search trigger in the mobile bar when given", () => {
+    renderShell(<button type="button">Buscar</button>);
+    expect(screen.getByRole("button", { name: "Buscar" })).toBeInTheDocument();
   });
 });

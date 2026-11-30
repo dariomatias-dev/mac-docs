@@ -25,4 +25,9 @@ describe("Alternatives", () => {
     );
     expect(screen.queryByRole("button")).toBeNull();
   });
+
+  it("renders nothing for an Alternative used outside Alternatives", () => {
+    const { container } = render(<Alternative>Solta</Alternative>);
+    expect(container).toBeEmptyDOMElement();
+  });
 });

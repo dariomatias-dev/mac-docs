@@ -2,7 +2,9 @@ import { describe, expect, it, vi } from "vitest";
 
 import { getAllSlugs, getDocBySlug } from "@/features/content";
 import { Breadcrumbs } from "@/features/navigation";
+import { StudyBar } from "@/features/toc";
 
+import { MODULE_TOPICS_ID } from "../build-doc-view";
 import DocPage, { generateMetadata, generateStaticParams } from "../page";
 
 import type { ReactElement } from "react";
@@ -59,6 +61,37 @@ describe("DocPage", () => {
   it("calls notFound for an unknown slug", async () => {
     await expect(renderDocPage(["nao", "existe"])).rejects.toThrow("NEXT_NOT_FOUND");
   });
+
+  it("lists the module topics on a module index page, without a studied toggle", async () => {
+    const nodes = await renderDocPage(["matematica-discreta", "matrizes"]);
+
+    const topicsSection = nodes.find((n) => n.props["aria-labelledby"] === MODULE_TOPICS_ID);
+    expect(topicsSection).toBeDefined();
+
+    const topicLinks = nodes
+      .filter((n) => typeof n.props.href === "string")
+      .map((n) => n.props.href);
+    expect(topicLinks).toContain("/docs/matematica-discreta/matrizes/operacoes");
+    expect(topicLinks).toContain("/docs/matematica-discreta/matrizes/determinantes");
+
+    // A module's own index tracks module progress, not a single page.
+    const studyBar = nodes.find((n) => n.type === StudyBar);
+    expect(studyBar?.props.actions).toBeUndefined();
+    const labels = nodes.flatMap((n) => [n.props.children].flat());
+    expect(labels).toContain("Visão geral do módulo");
+  });
+
+  it("marks a topic page as trackable", async () => {
+    const nodes = await renderDocPage(["matematica-discreta", "matrizes", "operacoes"]);
+
+    const studyBar = nodes.find((n) => n.type === StudyBar);
+    expect(studyBar?.props.actions).toBeDefined();
+    expect(nodes.find((n) => n.props["aria-labelledby"] === MODULE_TOPICS_ID)).toBeUndefined();
+  });
+
+  it("calls notFound when no slug resolves to a root page", async () => {
+    await expect(DocPage({ params: Promise.resolve({}) })).rejects.toThrow("NEXT_NOT_FOUND");
+  });
 });
 
 describe("generateStaticParams", () => {
@@ -87,5 +120,9 @@ describe("generateMetadata", () => {
       params: Promise.resolve({ slug: ["nao", "existe"] }),
     });
     expect(metadata).toEqual({});
+  });
+
+  it("returns empty metadata when the slug is missing", async () => {
+    expect(await generateMetadata({ params: Promise.resolve({}) })).toEqual({});
   });
 });
