@@ -18,11 +18,11 @@ export default defineConfig({
         "**/*.types.ts",
         "**/index.ts",
       ],
-      // Market-standard baseline: keep the project at a minimum 80% coverage
-      // floor across the main code paths while allowing the suite to focus on
-      // meaningful regressions rather than a higher, disproportionately strict
-      // target.
+      // Market-standard 80% floor, enforced per file: a global average can
+      // hide an untested module behind well-covered ones. Every file at 80%
+      // also keeps the project-wide total at or above 80%.
       thresholds: {
+        perFile: true,
         statements: 80,
         branches: 80,
         functions: 80,

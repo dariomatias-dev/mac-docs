@@ -5,8 +5,9 @@
 ## What actually merits a test here
 
 Coverage is a floor, not a goal. The project enforces an 80% coverage
-floor in `vitest.config.ts`. The judgment call that matters more than the
-number is _what_ to test:
+floor on every file in `vitest.config.mts` (`perFile`), so one untested
+module can't hide behind a healthy average. The judgment call that
+matters more than the number is _what_ to test:
 
 - **Real logic**: a computation, a branch, a piece of state that can be
   wrong. Matrix operations, the sort/filter logic in the annotations

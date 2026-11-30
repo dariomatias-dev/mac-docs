@@ -5,8 +5,9 @@
 ## O que de fato merece um teste aqui
 
 Cobertura é um piso, não uma meta. O projeto aplica um piso de
-cobertura de 80% em `vitest.config.ts`. A decisão de julgamento que
-importa mais que o número é _o quê_ testar:
+cobertura de 80% em cada arquivo, em `vitest.config.mts` (`perFile`),
+para que um módulo sem testes não se esconda atrás de uma média boa. A
+decisão de julgamento que importa mais que o número é _o quê_ testar:
 
 - **Lógica real**: um cálculo, um branch, um pedaço de estado que pode
   estar errado. Operações de matriz, a lógica de ordenar/filtrar no
