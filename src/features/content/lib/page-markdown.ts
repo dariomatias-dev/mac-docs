@@ -25,10 +25,14 @@ export const toMarkdown = cache((source: string): string =>
 );
 
 export function getPageMarkdown(doc: Doc): string {
-  const header = [`# ${doc.frontmatter.title}`];
-  if (doc.frontmatter.description) header.push(`> ${doc.frontmatter.description}`);
-  header.push(`Fonte: ${SITE_URL}${doc.url}`);
-  return [...header, toMarkdown(doc.content)].filter(Boolean).join("\n\n");
+  return [
+    `# ${doc.frontmatter.title}`,
+    `> ${doc.frontmatter.description}`,
+    `Fonte: ${SITE_URL}${doc.url}`,
+    toMarkdown(doc.content),
+  ]
+    .filter(Boolean)
+    .join("\n\n");
 }
 
 export function getSectionMarkdown(groupSlug: string[]): string {

@@ -83,12 +83,10 @@ const baseComponents: MDXRemoteProps["components"] = {
     />
   ),
   td: (props) => <td className="px-4 py-2.5 align-top" {...props} />,
-  input: (props) =>
-    props.type === "checkbox" ? (
-      <input {...props} aria-label={props.checked ? "Concluído" : "A fazer"} />
-    ) : (
-      <input {...props} />
-    ),
+  // Only Markdown syntax reaches this map (an `<input>` written as JSX in MDX
+  // renders as-is), and the only Markdown that yields an input is a GFM
+  // task-list checkbox.
+  input: (props) => <input {...props} aria-label={props.checked ? "Concluído" : "A fazer"} />,
 };
 
 export function MdxRenderer({
