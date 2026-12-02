@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { useRafScroll } from "@/shared/hooks/use-raf-scroll";
 
-import { READING_LINE, activeHeadingId, type HeadingTop } from "../lib/active-heading";
+import { measureActiveHeading } from "../hooks/use-active-heading";
 
 import type { TocItem } from "../lib/extract-toc";
 
@@ -29,17 +29,7 @@ export function TableOfContents({
   useRafScroll(() => {
     if (items.length === 0) return;
 
-    const headings = items
-      .map((item) => {
-        const el = document.getElementById(item.id);
-        return el ? { id: item.id, top: el.getBoundingClientRect().top } : null;
-      })
-      .filter((h): h is HeadingTop => h !== null);
-    const current = activeHeadingId(headings, {
-      viewportBottom: window.innerHeight + window.scrollY,
-      documentBottom: document.documentElement.scrollHeight,
-      readingLine: READING_LINE,
-    });
+    const current = measureActiveHeading(items);
     if (!current) return;
 
     if (pinnedId.current && pinnedId.current !== current) {
