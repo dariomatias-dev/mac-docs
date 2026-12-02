@@ -180,7 +180,7 @@ export default function Home() {
           </h1>
           <p className="text-muted mx-auto mt-8 max-w-[46ch] text-lg leading-relaxed sm:text-xl">
             Teoria, exemplos resolvidos e exercícios interativos da disciplina, na ordem das aulas.
-            Estude no seu ritmo e acompanhe o que já domina.
+            Estude no seu ritmo e acompanhe o que você domina.
           </p>
           <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center [&>a]:justify-center">
             <CtaLink href="/docs/matematica-discreta/matrizes">
@@ -358,7 +358,7 @@ export default function Home() {
           <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
             <BentoTile
               className="sm:col-span-2 lg:col-span-4"
-              title="Marque o que já estudou"
+              title="Marque o que estudou"
               description="Cada tópico tem um botão de estudado; a barra lateral e a página inicial mostram o avanço de cada módulo."
             >
               <div className="w-full max-w-sm space-y-2">
@@ -473,7 +473,7 @@ export default function Home() {
       {/* Semester */}
       <section className="border-border mx-auto max-w-7xl border-t px-6 py-24 sm:py-32">
         <p className={SECTION_EYEBROW}>Seu semestre</p>
-        <h2 className={SECTION_TITLE}>Aulas, provas e listas em um só lugar.</h2>
+        <h2 className={SECTION_TITLE}>Aulas, provas e listas em um único lugar.</h2>
         <p className={SECTION_LEAD}>
           Acompanhe o cronograma das aulas e pratique com provas e listas resolvidas de semestres
           anteriores.
@@ -525,8 +525,9 @@ export default function Home() {
               Material aberto, feito pela turma.
             </h2>
             <p className="text-muted mt-4 leading-relaxed">
-              Viu um erro? Qualquer estudante pode corrigir uma conta, melhorar uma explicação ou só
-              avisar pelo formulário. O endereço de cada página é o mesmo caminho dentro da pasta{" "}
+              Viu um erro? Qualquer estudante pode corrigir uma conta, melhorar uma explicação ou
+              apenas avisar pelo formulário. O endereço de cada página é o mesmo caminho dentro da
+              pasta{" "}
               <code className="bg-background rounded-chip px-1.5 py-0.5 font-mono text-[0.85em]">
                 content/
               </code>

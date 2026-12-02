@@ -164,8 +164,8 @@ export default function ContribuidoresPage() {
             Como contribuir
           </h2>
           <p className="text-muted mt-3 max-w-[60ch] text-lg leading-relaxed">
-            Não é preciso saber programar: corrigir um erro ou sugerir uma explicação melhor já
-            ajuda a turma inteira.
+            Não é preciso saber programar: corrigir um erro ou sugerir uma explicação melhor ajuda a
+            turma inteira.
           </p>
 
           <ul className="mt-10 grid gap-4 lg:grid-cols-3">
