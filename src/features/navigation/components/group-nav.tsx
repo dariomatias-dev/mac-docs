@@ -74,7 +74,7 @@ export function GroupNav({
             <span
               aria-hidden="true"
               className={`mr-2.5 font-mono text-[0.6875rem] font-medium tabular-nums ${
-                groupActive || isActiveBranch ? "text-accent" : "text-muted"
+                groupActive || isActiveBranch ? "text-accent-dark dark:text-accent" : "text-muted"
               }`}
             >
               {String(number).padStart(2, "0")}
