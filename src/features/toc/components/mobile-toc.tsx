@@ -6,7 +6,7 @@ import { useDisclosure } from "@/shared/hooks/use-disclosure";
 
 import type { TocItem } from "../lib/extract-toc";
 
-export function MobileToc({ items, label = "Neste artigo" }: { items: TocItem[]; label?: string }) {
+export function MobileToc({ items, label = "Nesta página" }: { items: TocItem[]; label?: string }) {
   const { open, setOpen, toggle } = useDisclosure();
   if (items.length === 0) return null;
 

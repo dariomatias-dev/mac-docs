@@ -11,7 +11,7 @@ import type { TocItem } from "../lib/extract-toc";
 
 export function TableOfContents({
   items,
-  label = "Neste artigo",
+  label = "Nesta página",
 }: {
   items: TocItem[];
   label?: string;

@@ -48,7 +48,7 @@ test.describe("mobile table of contents", () => {
 
   test("expands to reveal in-page section links", async ({ page }) => {
     await page.goto(DOC);
-    const toggle = page.getByRole("button", { name: "Neste artigo" });
+    const toggle = page.getByRole("button", { name: "Nesta página" });
     await expect(toggle).toBeVisible();
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
 

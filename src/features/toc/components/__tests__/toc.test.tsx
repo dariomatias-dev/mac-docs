@@ -70,7 +70,7 @@ describe("TableOfContents", () => {
     mountHeadingsAtTops({ primeira: 500 });
     render(<TableOfContents items={items} />);
 
-    expect(screen.getByText("Neste artigo")).toBeInTheDocument();
+    expect(screen.getByText("Nesta página")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Primeira seção" })).toHaveAttribute(
       "href",
       "#primeira",
