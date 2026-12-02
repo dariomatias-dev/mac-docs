@@ -161,15 +161,15 @@ export default function Home() {
     <main className="flex-1 overflow-x-clip">
       {/* Hero: pulled up under the transparent header so its backdrop
           starts at the top of the window. */}
-      <section className="relative isolate -mt-16 pt-16">
+      <section className="relative isolate -mt-16 flex min-h-svh flex-col pt-16">
         <FunctionCurves />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[46rem] bg-[radial-gradient(50%_60%_at_50%_0%,var(--accent-soft),transparent_75%)]"
+          className="h-184[radial-gradient(50%_60%_at_50%_0%,var(--accent-soft),transparent_75%)] pointer-events-none absolute inset-x-0 top-0 -z-10"
         />
-        <div className="mx-auto max-w-7xl px-6 pt-16 text-center sm:pt-24">
+        <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-6 pt-12 text-center sm:pt-16">
           <p className={SECTION_EYEBROW}>IFPB · Matemática Aplicada à Computação</p>
-          <h1 className="text-foreground mx-auto mt-5 max-w-5xl text-[2.75rem] leading-[1] font-medium tracking-[-0.03em] sm:text-[4.75rem] lg:text-[6rem]">
+          <h1 className="text-foreground mx-auto mt-5 max-w-5xl text-[2.75rem] leading-none font-medium tracking-[-0.03em] sm:text-[4.75rem] lg:text-[6rem]">
             Matemática discreta,{" "}
             <span className="sm:block">
               do conceito{" "}
@@ -196,7 +196,7 @@ export default function Home() {
           </div>
         </div>
 
-        <dl className="border-border mx-auto mt-20 grid max-w-5xl grid-cols-2 gap-y-8 border-t px-6 pt-12 pb-20 sm:grid-cols-4 sm:pb-24">
+        <dl className="border-border mx-auto mt-16 grid w-full max-w-5xl grid-cols-2 gap-y-8 border-t px-6 pt-10 pb-12 sm:grid-cols-4 sm:pb-16">
           {[
             { label: "módulos", value: stats.modules },
             { label: "tópicos", value: stats.topics },
