@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -158,6 +158,51 @@ describe("Sidebar", () => {
     );
 
     expect(container.scrollTop).toBe(0);
+  });
+
+  it("waits for layout changes before scrolling the active link into view", () => {
+    const observers: MockResizeObserver[] = [];
+
+    class MockResizeObserver {
+      readonly observe = vi.fn();
+      readonly disconnect = vi.fn();
+
+      constructor(readonly callback: ResizeObserverCallback) {
+        observers.push(this);
+      }
+    }
+
+    vi.stubGlobal("ResizeObserver", MockResizeObserver);
+
+    try {
+      const { unmount } = renderSidebar();
+      const container = document.querySelector<HTMLElement>('[class*="overflow-y-auto"]')!;
+      const activeLink = screen.getByRole("link", { name: "Plano de disciplina" });
+      const observer = observers[0];
+
+      container.getBoundingClientRect = () => ({ top: 0, bottom: 300, height: 300 }) as DOMRect;
+      Object.defineProperty(container, "clientHeight", { value: 300, configurable: true });
+      activeLink.getBoundingClientRect = () => ({ top: 400, bottom: 400, height: 0 }) as DOMRect;
+
+      expect(observer.observe).toHaveBeenCalled();
+      act(() => observer.callback([], observer as unknown as ResizeObserver));
+      expect(observer.disconnect).not.toHaveBeenCalled();
+      expect(container.scrollTop).toBe(0);
+
+      activeLink.getBoundingClientRect = () => ({ top: 400, bottom: 440, height: 40 }) as DOMRect;
+      act(() => observer.callback([], observer as unknown as ResizeObserver));
+      expect(container.scrollTop).toBe(270);
+      expect(observer.disconnect).not.toHaveBeenCalled();
+
+      activeLink.getBoundingClientRect = () => ({ top: 30, bottom: 70, height: 40 }) as DOMRect;
+      act(() => observer.callback([], observer as unknown as ResizeObserver));
+      expect(observer.disconnect).toHaveBeenCalledTimes(1);
+
+      unmount();
+      expect(observer.disconnect).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it("clicking the mobile backdrop closes the open mobile sidebar", async () => {
